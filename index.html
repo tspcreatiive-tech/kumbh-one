@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#54230f">
+<meta name="description" content="KUMBH ONE — a personal cultural journey companion for Nashik and Trimbakeshwar.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>KUMBH ONE — Your Journey, Your Memories</title>
+<style>
+:root{--brown:#54230f;--orange:#a9471b;--gold:#e9bd69;--paper:#fff9ef;--ink:#2d241f;--muted:#786b61;--line:#eadbc8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f0e9df;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:520px;min-height:100vh;margin:auto;background:var(--paper);padding-bottom:84px;box-shadow:0 0 32px #39200d16}
+header{background:linear-gradient(135deg,#4a1d0d,#873a18 65%,#b75c26);color:white;padding:18px 20px 26px;border-radius:0 0 26px 26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:950;letter-spacing:1.5px;font-size:19px}.brand small{display:block;font-size:9px;font-weight:650;letter-spacing:1px;color:#f4d6a7;margin-top:2px}
+select{border:1px solid var(--line);border-radius:10px;padding:9px;background:#fffdf9;color:var(--ink);max-width:100%}.lang{background:#ffffff1c;color:#fff;border-color:#ffffff55}.lang option{color:#222}
+.kicker{font-size:10px;letter-spacing:2px;color:#ffdfa7;font-weight:850;margin-top:24px}
+h1{font-size:clamp(28px,7vw,36px);line-height:1.12;margin:9px 0}.intro{font-size:13px;line-height:1.6;color:#f8e4d2;max-width:390px;margin:0}
+main{padding:17px}.screen{display:none}.screen.active{display:block}.section-title{font-size:19px;font-weight:900;color:var(--brown);margin:8px 0 13px}
+.passport{display:flex;gap:13px;align-items:center;background:linear-gradient(130deg,#f2d79f,#fff0d7);border:1px solid #e6c78e;border-radius:18px;padding:15px;margin-bottom:18px}
+.stamp{width:58px;height:58px;border:2px dashed #9d5426;border-radius:50%;display:grid;place-items:center;font-size:25px;color:#793714;flex-shrink:0}
+.passport strong{color:#5d260f;font-size:14px}.passport p{font-size:12px;color:#71543d;line-height:1.45;margin:4px 0 0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile{border:1px solid var(--line);border-radius:16px;background:#fff;padding:15px;text-align:left;min-height:125px;box-shadow:0 3px 14px #4a240d08}
+.tile .emoji{font-size:24px}.tile strong{display:block;color:var(--brown);font-size:13px;margin:8px 0 4px}.tile small{font-size:11px;color:var(--muted);line-height:1.4}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0}.panel h3{font-size:15px;color:var(--brown);margin:0 0 7px}.panel p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+.btn{border:0;background:var(--brown);color:white;border-radius:11px;padding:11px 15px;font-weight:800;margin-top:10px}.btn.secondary{background:#f5e8d5;color:var(--brown);border:1px solid #e8d4b6}
+label{display:block;font-size:12px;font-weight:800;color:#594637;margin:12px 0}input,textarea,.field{display:block;width:100%;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fffdf9;color:var(--ink)}textarea{resize:vertical}
+.entry{border-top:1px solid #f0e7dd;padding:11px 0;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.tag{display:inline-block;border-radius:20px;padding:4px 8px;background:#f8ead5;color:#7a3a17;font-size:10px;font-weight:850}
+.notice{background:#fff3df;border-left:4px solid var(--gold);border-radius:9px;padding:12px;font-size:11px;line-height:1.6;color:#634a32;margin-top:13px}
+.empty{padding:16px;text-align:center;color:#8b7c70;font-size:12px;border:1px dashed #ddcbb6;border-radius:12px}
+.note{font-size:10px;line-height:1.55;color:#938579;margin:13px 2px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:flex;z-index:5;background:#fff;border-top:1px solid var(--line);padding:7px 4px max(7px,env(safe-area-inset-bottom))}
+nav button{flex:1;border:0;background:transparent;color:#8a7b70;font-size:10px;padding:5px 1px}nav button span{display:block;font-size:18px;margin-bottom:2px}nav button.active{color:var(--orange);font-weight:900}
+.status{font-size:10px;color:#8b796a;text-align:center;margin-top:12px}
+.idcard{width:100%;max-width:440px;margin:16px auto 0;padding:17px;border-radius:17px;background:linear-gradient(135deg,#54200e,#a64d20);color:white;border:2px solid #e9bd69;box-shadow:0 8px 24px #54230f25}
+.idhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff55;padding-bottom:10px;gap:8px}
+.idhead strong{font-size:17px;letter-spacing:1px}.idhead span{font-size:9px;color:#f4d6a7;text-align:right}
+.idbody{display:flex;gap:14px;align-items:center;margin:16px 0}
+.idphoto{width:100px;height:118px;object-fit:cover;border:2px solid #e9bd69;border-radius:8px;background:#f8e8cf;flex-shrink:0}
+.iddetails{min-width:0}.iddetails h3{font-size:17px;overflow-wrap:anywhere;margin:0 0 10px;color:white}
+.iddetails p{font-size:10px;line-height:1.55;margin:5px 0;color:#f8e4d2;overflow-wrap:anywhere}
+.idfoot{border-top:1px solid #ffffff55;padding-top:9px;text-align:center;font-size:9px;letter-spacing:.5px;color:#f4d6a7}
+@media(min-width:700px){body{padding:20px 0}.app{border-radius:24px;overflow:hidden;min-height:90vh}nav{bottom:20px;border-radius:0 0 20px 20px}}
+</style>
+</head>
+<body><div class="app">
+<header>
+ <div class="top"><div class="brand">ॐ KUMBH ONE<small>A TSP INNOVATION</small></div><select id="language" class="lang" aria-label="Language"><option value="mr">मराठी</option><option value="hi">हिंदी</option><option value="en">English</option></select></div>
+ <div class="kicker">NASHIK • TRIMBAKESHWAR</div>
+ <h1 id="hero">तुमची यात्रा.<br>तुमच्या आठवणी.</h1>
+ <p class="intro" id="intro">कुंभयात्रेतील अनुभव जतन करण्यासाठी तुमची स्वतःची डिजिटल जागा.</p>
+</header>
+<main>
+<section class="screen active" id="home">
+ <div class="passport"><div class="stamp">ॐ</div><div><strong id="passTitle">माझा Kumbh Passport</strong><p id="passDesc">तुमच्या यात्रेचा वैयक्तिक डिजिटल प्रवासवृत्तांत तयार करा.</p></div></div>
+ <div class="section-title" id="experience">तुमचा Kumbh अनुभव</div>
+ <div class="tiles">
+  <button class="tile" data-open="passport"><span class="emoji">🎟️</span><strong id="t1">Digital Passport</strong><small id="td1">तुमच्या यात्रेची नोंद</small></button>
+  <button class="tile" data-open="memories"><span class="emoji">📖</span><strong id="t2">Memory Book</strong><small id="td2">आठवणी जतन करा</small></button>
+  <button class="tile" data-open="culture"><span class="emoji">🪔</span><strong id="t3">Culture Stories</strong><small id="td3">परंपरा आणि वारसा</small></button>
+  <button class="tile" data-open="voice"><span class="emoji">🌱</span><strong id="t4">Community Voice</strong><small id="td4">सुविधांबद्दल अभिप्राय</small></button>
+ </div>
+ <div class="panel"><h3 id="why">KUMBH ONE का?</h3><p id="whyD">फक्त माहिती नाही — यात्रेचा अनुभव, आठवणी आणि सांस्कृतिक वारसा जतन करण्यासाठी.</p></div>
+ <div class="notice" id="privacy">Privacy-first demo: तुमची नोंद या डिव्हाइसवरच राहते. कोणत्याही सर्व्हरवर पाठवली जात नाही.</div>
+ <div class="status">Prototype • Relaunch Build</div>
+</section>
+
+<section class="screen" id="passport">
+ <div class="section-title" id="pt">माझा डिजिटल पासपोर्ट</div>
+ <div class="panel"><span class="tag">PERSONAL JOURNEY</span>
+  <label id="nl">तुमचं नाव (ऐच्छिक)<input id="name" maxlength="40" autocomplete="off" placeholder="माझी यात्रा"></label>
+  <label id="pl">यात्रेचं ठिकाण<select id="place" class="field"><option value="Nashik">Nashik</option><option value="Trimbakeshwar">Trimbakeshwar</option><option value="Both">Both</option></select></label>
+  <label id="dl">यात्रेची तारीख<input id="date" type="date"></label>
+  <label id="photoLabel">तुमचा फोटो (ऐच्छिक)<input id="photoInput" type="file" accept="image/*"></label>
+  <button class="btn" id="saveP">पासपोर्ट तयार करा</button>
+  <button class="btn secondary" id="printP">Print</button>
+  <div id="pout" class="entry" aria-live="polite"></div>
+  <div id="cardPreview" hidden>
+   <div class="idcard" id="idCard">
+    <div class="idhead"><strong>ॐ KUMBH ONE</strong><span>DIGITAL JOURNEY<br>PERSONAL SOUVENIR</span></div>
+    <div class="idbody"><img id="cardPhoto" class="idphoto" alt="Traveller photo"><div class="iddetails"><h3 id="cardName">Traveller</h3><p>DESTINATION<br><b id="cardPlace">Nashik</b></p><p>JOURNEY DATE<br><b id="cardDate">Not specified</b></p></div></div>
+    <div class="idfoot">A TSP INNOVATION • NOT AN OFFICIAL ID OR ENTRY PASS</div>
+   </div>
+   <button class="btn" id="downloadP">Download Passport PNG</button>
+  </div>
+ </div>
+ <p class="note" id="passNote">हा वैयक्तिक souvenir record आहे; अधिकृत ओळखपत्र, प्रवेशपत्र किंवा सरकारी QR पास नाही.</p>
+</section>
+
+<section class="screen" id="memories">
+ <div class="section-title" id="mt">माझं Memory Book</div>
+ <div class="panel"><h3 id="addT">नवीन आठवण लिहा</h3><textarea id="memory" rows="3" maxlength="500" placeholder="आजच्या यात्रेत मला..."></textarea><button class="btn" id="addM">आठवण जतन करा</button></div>
+ <div class="panel"><h3 id="savedT">जतन केलेल्या आठवणी</h3><div id="list" class="empty">अजून आठवण जोडलेली नाही.</div><button class="btn secondary" id="clearM">सर्व आठवणी पुसा</button></div>
+ <p class="note" id="memoryNote">आठवणी या डिव्हाइसच्या ब्राउझरमध्ये साठवल्या जातात. संवेदनशील माहिती लिहू नका.</p>
+</section>
+
+<section class="screen" id="culture">
+ <div class="section-title" id="ct">संस्कृती आणि कथा</div>
+ <div class="panel"><span class="tag">CULTURE • HERITAGE</span><h3 id="c1">नाशिक आणि गोदावरीचा सांस्कृतिक वारसा</h3><p id="c1d">गोदावरी नदी, घाट आणि नाशिकच्या धार्मिक-सांस्कृतिक परंपरांचा परिचय.</p></div>
+ <div class="panel"><span class="tag">TRIMBAKESHWAR</span><h3 id="c2">त्र्यंबकेश्वरची परंपरा</h3><p id="c2d">इतिहास, स्थापत्य आणि स्थानिक परंपरांच्या कथा.</p></div>
+ <div class="panel"><span class="tag">COMMUNITY STORIES</span><h3 id="c3">लोकांच्या यात्राकथा</h3><p id="c3d">संमती आणि पडताळणीनंतर अनुभव जतन करण्याची संकल्पना.</p></div>
+ <p class="note" id="cultureNote">प्रकाशनापूर्वी ऐतिहासिक व धार्मिक मजकूर तज्ज्ञांकडून पडताळला जाईल.</p>
+</section>
+
+<section class="screen" id="voice">
+ <div class="section-title" id="vt">Community Voice</div>
+ <div class="panel"><h3 id="ft">सार्वजनिक सुविधांबद्दल अभिप्राय</h3><p id="fd">हा Demo अभिप्राय फक्त तुमच्या स्क्रीनवर दाखवतो; कोणत्याही सरकारी विभागाकडे पाठवत नाही.</p>
+  <label id="cl">विषय<select id="category" class="field"><option>स्वच्छता / Cleanliness</option><option>सुलभता / Accessibility</option><option>माहिती / Information</option><option>इतर / Other</option></select></label>
+  <label id="fl">तुमचा अभिप्राय<textarea id="feedback" rows="3" maxlength="400"></textarea></label>
+  <button class="btn" id="send">Demo मध्ये अभिप्राय दाखवा</button><div id="fout" class="entry" aria-live="polite"></div>
+ </div><p class="note" id="voiceNote">नावे, फोन नंबर, अचूक लोकेशन किंवा ओळखपत्र देऊ नका. हा अधिकृत तक्रार निवारण मार्ग नाही.</p>
+</section>
+</main>
+<nav aria-label="Main navigation">
+ <button class="active" data-id="home"><span>⌂</span><b id="n1">मुख्य</b></button>
+ <button data-id="passport"><span>🎟</span><b id="n2">पासपोर्ट</b></button>
+ <button data-id="memories"><span>📖</span><b id="n3">आठवणी</b></button>
+ <button data-id="culture"><span>🪔</span><b id="n4">शोधा</b></button>
+ <button data-id="voice"><span>🌱</span><b id="n5">अभिप्राय</b></button>
+</nav>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-open],[data-id]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.open||b.dataset.id)));
+
+const copy={
+mr:{hero:'तुमची यात्रा.<br>तुमच्या आठवणी.',intro:'कुंभयात्रेतील अनुभव जतन करण्यासाठी तुमची स्वतःची डिजिटल जागा.',passTitle:'माझा Kumbh Passport',passDesc:'तुमच्या यात्रेचा वैयक्तिक डिजिटल प्रवासवृत्तांत तयार करा.',experience:'तुमचा Kumbh अनुभव',t1:'Digital Passport',td1:'तुमच्या यात्रेची नोंद',t2:'Memory Book',td2:'आठवणी जतन करा',t3:'Culture Stories',td3:'परंपरा आणि वारसा',t4:'Community Voice',td4:'सुविधांबद्दल अभिप्राय',why:'KUMBH ONE का?',whyD:'फक्त माहिती नाही — यात्रेचा अनुभव, आठवणी आणि सांस्कृतिक वारसा जतन करण्यासाठी.',privacy:'Privacy-first demo: तुमची नोंद या डिव्हाइसवरच राहते. कोणत्याही सर्व्हरवर पाठवली जात नाही.',pt:'माझा डिजिटल पासपोर्ट',nl:'तुमचं नाव (ऐच्छिक)',pl:'यात्रेचं ठिकाण',dl:'यात्रेची तारीख',photoLabel:'तुमचा फोटो (ऐच्छिक)',saveP:'पासपोर्ट तयार करा',printP:'प्रिंट करा',passNote:'हा वैयक्तिक souvenir record आहे; अधिकृत ओळखपत्र, प्रवेशपत्र किंवा सरकारी QR पास नाही.',mt:'माझं Memory Book',addT:'नवीन आठवण लिहा',savedT:'जतन केलेल्या आठवणी',clearM:'सर्व आठवणी पुसा',memoryNote:'आठवणी या डिव्हाइसच्या ब्राउझरमध्ये साठवल्या जातात. संवेदनशील माहिती लिहू नका.',ct:'संस्कृती आणि कथा',c1:'नाशिक आणि गोदावरीचा सांस्कृतिक वारसा',c1d:'गोदावरी नदी, घाट आणि नाशिकच्या धार्मिक-सांस्कृतिक परंपरांचा परिचय.',c2:'त्र्यंबकेश्वरची परंपरा',c2d:'इतिहास, स्थापत्य आणि स्थानिक परंपरांच्या कथा.',c3:'लोकांच्या यात्राकथा',c3d:'संमती आणि पडताळणीनंतर अनुभव जतन करण्याची संकल्पना.',cultureNote:'प्रकाशनापूर्वी ऐतिहासिक व धार्मिक मजकूर तज्ज्ञांकडून पडताळला जाईल.',vt:'Community Voice',ft:'सार्वजनिक सुविधांबद्दल अभिप्राय',fd:'हा Demo अभिप्राय फक्त तुमच्या स्क्रीनवर दाखवतो; कोणत्याही सरकारी विभागाकडे पाठवत नाही.',cl:'विषय',fl:'तुमचा अभिप्राय',send:'Demo मध्ये अभिप्राय दाखवा',voiceNote:'नावे, फोन नंबर, अचूक लोकेशन किंवा ओळखपत्र देऊ नका. हा अधिकृत तक्रार निवारण मार्ग नाही.',n1:'मुख्य',n2:'पासपोर्ट',n3:'आठवणी',n4:'शोधा',n5:'अभिप्राय',empty:'अजून आठवण जोडलेली नाही.',fb:'Demo अभिप्राय:'},
+hi:{hero:'आपकी यात्रा।<br>आपकी यादें।',intro:'कुंभ यात्रा के अनुभव सँजोने के लिए आपकी अपनी डिजिटल जगह।',passTitle:'मेरा Kumbh Passport',passDesc:'अपनी यात्रा का निजी डिजिटल रिकॉर्ड बनाएँ।',experience:'आपका Kumbh अनुभव',t1:'Digital Passport',td1:'यात्रा का रिकॉर्ड',t2:'Memory Book',td2:'यादें सँजोएँ',t3:'Culture Stories',td3:'परंपरा और विरासत',t4:'Community Voice',td4:'सुविधाओं पर प्रतिक्रिया',why:'KUMBH ONE क्यों?',whyD:'सिर्फ जानकारी नहीं — यात्रा के अनुभव, यादें और सांस्कृतिक विरासत सँजोने की जगह।',privacy:'Privacy-first demo: आपकी जानकारी इसी डिवाइस पर रहती है, सर्वर पर नहीं भेजी जाती।',pt:'मेरा डिजिटल पासपोर्ट',nl:'आपका नाम (वैकल्पिक)',pl:'यात्रा का स्थान',dl:'यात्रा की तारीख',photoLabel:'आपकी फोटो (वैकल्पिक)',saveP:'पासपोर्ट बनाएँ',printP:'प्रिंट करें',passNote:'यह निजी souvenir record है; आधिकारिक पहचान पत्र या सरकारी QR पास नहीं।',mt:'मेरी Memory Book',addT:'नई याद लिखें',savedT:'सहेजी गई यादें',clearM:'सभी यादें मिटाएँ',memoryNote:'यादें इसी डिवाइस के ब्राउज़र में सहेजी जाती हैं। संवेदनशील जानकारी न लिखें।',ct:'संस्कृति और कहानियाँ',c1:'नासिक और गोदावरी की सांस्कृतिक विरासत',c1d:'गोदावरी नदी, घाट और नासिक की धार्मिक-सांस्कृतिक परंपराओं का परिचय।',c2:'त्र्यंबकेश्वर की परंपरा',c2d:'इतिहास, स्थापत्य और स्थानीय परंपराओं की कहानियाँ।',c3:'लोगों की यात्रा-कथाएँ',c3d:'सहमति और जाँच के बाद अनुभव सँजोने की अवधारणा।',cultureNote:'प्रकाशन से पहले इतिहास और धार्मिक सामग्री की विशेषज्ञों से जाँच होगी।',vt:'Community Voice',ft:'सार्वजनिक सुविधाओं पर प्रतिक्रिया',fd:'यह Demo प्रतिक्रिया केवल आपकी स्क्रीन पर दिखाता है; किसी सरकारी विभाग को नहीं भेजता।',cl:'विषय',fl:'आपकी प्रतिक्रिया',send:'Demo प्रतिक्रिया दिखाएँ',voiceNote:'नाम, फोन नंबर, सटीक लोकेशन या पहचान-पत्र न दें। यह आधिकारिक शिकायत सेवा नहीं है।',n1:'होम',n2:'पासपोर्ट',n3:'यादें',n4:'खोजें',n5:'प्रतिक्रिया',empty:'अभी कोई याद नहीं जोड़ी गई।',fb:'Demo प्रतिक्रिया:'},
+en:{hero:'Your journey.<br>Your memories.',intro:'Your own digital space to preserve the experiences of Kumbh.',passTitle:'My Kumbh Passport',passDesc:'Create a personal digital record of your journey.',experience:'Your Kumbh experience',t1:'Digital Passport',td1:'A record of your journey',t2:'Memory Book',td2:'Preserve your memories',t3:'Culture Stories',td3:'Explore traditions and heritage',t4:'Community Voice',td4:'Share service feedback',why:'Why KUMBH ONE?',whyD:'More than information — a space to preserve journey experiences, memories and cultural heritage.',privacy:'Privacy-first demo: entries stay on this device and are not sent to a server.',pt:'My Digital Passport',nl:'Your name (optional)',pl:'Journey destination',dl:'Journey date',photoLabel:'Your photo (optional)',saveP:'Create passport',printP:'Print',passNote:'This is a personal souvenir record, not an official identity, entry or government QR pass.',mt:'My Memory Book',addT:'Write a new memory',savedT:'Saved memories',clearM:'Clear all memories',memoryNote:'Memories are stored in this device browser. Do not enter sensitive information.',ct:'Culture and stories',c1:'Cultural heritage of Nashik and the Godavari',c1d:'An introduction to the Godavari river, ghats and Nashik’s cultural traditions.',c2:'Traditions of Trimbakeshwar',c2d:'Stories about history, architecture and local traditions.',c3:'People’s journey stories',c3d:'A concept for preserving experiences with consent and verification.',cultureNote:'Historical and religious content will be reviewed by subject experts before publication.',vt:'Community Voice',ft:'Public facilities feedback',fd:'This demo displays feedback only on your screen; it does not send it to any government department.',cl:'Topic',fl:'Your feedback',send:'Show demo feedback',voiceNote:'Do not enter names, phone numbers, precise locations or ID details. This is not an official grievance service.',n1:'Home',n2:'Passport',n3:'Memories',n4:'Discover',n5:'Voice',empty:'No memories added yet.',fb:'Demo feedback:'}
+};
+let language='mr';
+function setLanguage(lang){
+ language=lang;document.documentElement.lang=lang;const d=copy[lang];
+ Object.entries(d).forEach(([id,value])=>{
+  const el=$(id);if(!el)return;
+  if(['nl','pl','dl','cl','fl','photoLabel'].includes(id)){
+   const control=el.querySelector('input,select,textarea');
+   el.textContent=value;
+   if(control)el.appendChild(control);
+  }else if(id==='hero'){el.innerHTML=value;}
+  else{el.textContent=value;}
+ });
+ renderMemories();
+}
+function readMemories(){try{return JSON.parse(localStorage.getItem('kumbhOneMemories')||'[]')}catch{return []}}
+function writeMemories(items){try{localStorage.setItem('kumbhOneMemories',JSON.stringify(items));return true}catch{return false}}
+function renderMemories(){
+ const list=$('list'),items=readMemories();list.replaceChildren();
+ if(!items.length){list.className='empty';list.textContent=copy[language].empty;return}
+ list.className='';items.forEach(item=>{const row=document.createElement('div');row.className='entry';row.textContent=item;list.append(row)});
+}
+$('language').addEventListener('change',e=>setLanguage(e.target.value));
+$('addM').addEventListener('click',()=>{
+ const value=$('memory').value.trim();if(!value)return;
+ const items=readMemories();items.unshift(value);
+ if(!writeMemories(items)){alert('Storage is unavailable in this browser.');return}
+ $('memory').value='';renderMemories();
+});
+$('clearM').addEventListener('click',()=>{
+ if(confirm('या डिव्हाइसवरील सर्व आठवणी पुसायच्या का?')){writeMemories([]);renderMemories()}
+});
+$('send').addEventListener('click',()=>{
+ const value=$('feedback').value.trim();if(!value)return;
+ $('fout').textContent=copy[language].fb+' '+$('category').value+' — '+value;
+});
+
+let photoData='';
+$('photoInput').addEventListener('change',e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ if(!file.type.startsWith('image/')){alert('कृपया image file निवडा.');e.target.value='';return}
+ if(file.size>5*1024*1024){alert('कृपया 5 MB पेक्षा कमी फोटो निवडा.');e.target.value='';return}
+ const reader=new FileReader();
+ reader.onload=()=>{photoData=reader.result};
+ reader.onerror=()=>alert('फोटो वाचता आला नाही. पुन्हा प्रयत्न करा.');
+ reader.readAsDataURL(file);
+});
+$('saveP').addEventListener('click',()=>{
+ const name=$('name').value.trim()||'Kumbh Traveller';
+ $('cardName').textContent=name.slice(0,40);
+ $('cardPlace').textContent=$('place').value;
+ $('cardDate').textContent=$('date').value||'Not specified';
+ if(photoData){$('cardPhoto').src=photoData;$('cardPhoto').style.visibility='visible'}
+ else{$('cardPhoto').removeAttribute('src');$('cardPhoto').style.visibility='hidden'}
+ $('cardPreview').hidden=false;
+ $('pout').textContent='तुमचा वैयक्तिक souvenir passport तयार झाला.';
+});
+$('downloadP').addEventListener('click',()=>{
+ const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=750;
+ const ctx=canvas.getContext('2d');
+ const draw=()=>{
+  const grad=ctx.createLinearGradient(0,0,1200,750);grad.addColorStop(0,'#54200e');grad.addColorStop(1,'#a64d20');
+  ctx.fillStyle='#f8e6c8';ctx.fillRect(0,0,1200,750);ctx.fillStyle=grad;
+  ctx.beginPath();ctx.roundRect(25,25,1150,700,35);ctx.fill();
+  ctx.fillStyle='#f5d9a8';ctx.font='bold 48px sans-serif';ctx.fillText('ॐ KUMBH ONE',70,115);
+  ctx.fillStyle='#fff';ctx.font='bold 34px sans-serif';ctx.fillText('DIGITAL JOURNEY PASSPORT',70,190);
+  if(photoData){
+   const img=new Image();img.onload=()=>{ctx.save();ctx.beginPath();ctx.roundRect(75,235,270,330,18);ctx.clip();ctx.drawImage(img,75,235,270,330);ctx.restore();finish()};
+   img.onerror=()=>finish();img.src=photoData;
+  }else{ctx.fillStyle='#f4d6a7';ctx.beginPath();ctx.roundRect(75,235,270,330,18);ctx.fill();ctx.fillStyle='#54230f';ctx.font='bold 34px sans-serif';ctx.fillText('KUMBH',135,410);finish()}
+ };
+ const finish=()=>{
+  ctx.fillStyle='#fff';ctx.font='bold 45px sans-serif';ctx.fillText($('cardName').textContent,410,330,680);
+  ctx.font='30px sans-serif';ctx.fillText('DESTINATION: '+$('cardPlace').textContent,410,430,700);
+  ctx.fillText('JOURNEY DATE: '+$('cardDate').textContent,410,510,700);
+  ctx.fillStyle='#f5d9a8';ctx.font='24px sans-serif';ctx.fillText('A TSP INNOVATION • PERSONAL SOUVENIR',600,665);
+  canvas.toBlob(blob=>{
+   if(!blob){alert('PNG तयार करता आला नाही.');return}
+   const url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download='KUMBH-ONE-PASSPORT.png';a.click();
+   setTimeout(()=>URL.revokeObjectURL(url),2000);
+  },'image/png');
+ };
+ draw();
+});
+$('printP').addEventListener('click',()=>window.print());
+setLanguage('mr');
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>

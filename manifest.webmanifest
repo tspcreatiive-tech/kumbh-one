@@ -1,0 +1,18 @@
+{
+  "name": "KUMBH ONE — Your Journey, Your Memories",
+  "short_name": "KUMBH ONE",
+  "description": "A personal cultural journey companion for Nashik and Trimbakeshwar.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff9ef",
+  "theme_color": "#54230f",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
